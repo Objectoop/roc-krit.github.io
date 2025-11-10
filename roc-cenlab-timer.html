@@ -121,16 +121,119 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const beepSound = new Audio("data:audio/mp3;base64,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VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxNeACYz/L0g+B1E7n+Wo9AogVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1LE1YAJEP0IQYRaAHqAYDQQiAZVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==");
+            // Create Web Worker
+            const workerCode = `
+                let timers = {};
+
+                self.onmessage = function(e) {
+                    const { action, timerId, duration } = e.data;
+                    
+                    switch(action) {
+                        case 'start':
+                            startTimer(timerId, duration);
+                            break;
+                        case 'stop':
+                            stopTimer(timerId);
+                            break;
+                        case 'reset':
+                            resetTimer(timerId);
+                            break;
+                    }
+                };
+
+                function startTimer(timerId, duration) {
+                    if (timers[timerId]) {
+                        clearInterval(timers[timerId].interval);
+                    }
+                    
+                    const endTime = Date.now() + (duration * 1000);
+                    
+                    timers[timerId] = {
+                        endTime: endTime,
+                        interval: setInterval(() => {
+                            const now = Date.now();
+                            const remainingMs = Math.max(0, endTime - now);
+                            const remainingSeconds = Math.floor(remainingMs / 1000);
+                            
+                            self.postMessage({
+                                timerId: timerId,
+                                remainingSeconds: remainingSeconds,
+                                finished: remainingMs <= 0
+                            });
+                            
+                            if (remainingMs <= 0) {
+                                clearInterval(timers[timerId].interval);
+                                delete timers[timerId];
+                            }
+                        }, 100)
+                    };
+                }
+
+                function stopTimer(timerId) {
+                    if (timers[timerId]) {
+                        clearInterval(timers[timerId].interval);
+                        const remainingMs = Math.max(0, timers[timerId].endTime - Date.now());
+                        const remainingSeconds = Math.floor(remainingMs / 1000);
+                        
+                        self.postMessage({
+                            timerId: timerId,
+                            remainingSeconds: remainingSeconds,
+                            paused: true
+                        });
+                        
+                        delete timers[timerId];
+                    }
+                }
+
+                function resetTimer(timerId) {
+                    if (timers[timerId]) {
+                        clearInterval(timers[timerId].interval);
+                        delete timers[timerId];
+                    }
+                    
+                    self.postMessage({
+                        timerId: timerId,
+                        remainingSeconds: 0,
+                        reset: true
+                    });
+                }
+            `;
+
+            const blob = new Blob([workerCode], { type: 'application/javascript' });
+            const worker = new Worker(URL.createObjectURL(blob));
+
+            // System beep sound using Web Audio API
+            function playSystemBeep() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 800;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                } catch (e) {
+                    console.error("Audio play failed:", e);
+                }
+            }
 
             const timerConfigs = [
-                { id: 1, defaultMinutes: 2, defaultSeconds: 20 },
-                { id: 2, defaultMinutes: 1, defaultSeconds: 10 },
-                { id: 3, defaultMinutes: 2, defaultSeconds: 30 }
+                { id: 1, defaultMinutes: 2, defaultSeconds: 20, name: 'บอส 1' },
+                { id: 2, defaultMinutes: 1, defaultSeconds: 10, name: 'บอส 2' },
+                { id: 3, defaultMinutes: 2, defaultSeconds: 30, name: 'บอส 3' }
             ];
 
             const timers = timerConfigs.map(config => ({
                 id: config.id,
+                name: config.name,
                 elements: {
                     display: document.getElementById(`timer${config.id}-display`),
                     minutesInput: document.getElementById(`timer${config.id}-minutes-input`),
@@ -141,7 +244,7 @@
                 },
                 state: {
                     remainingTime: 0,
-                    intervalId: null,
+                    isRunning: false,
                     isPaused: false,
                 },
                 defaults: {
@@ -158,13 +261,36 @@
 
                 let beepCount = 0;
                 const beepInterval = setInterval(() => {
-                    beepSound.currentTime = 0;
-                    beepSound.play().catch(e => console.error("Audio play failed:", e));
+                    playSystemBeep();
                     beepCount++;
                     if (beepCount >= 7) {
                         clearInterval(beepInterval);
                     }
                 }, 400);
+
+                // Browser notification
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    const notification = new Notification('⏰ ROC Central Labs', {
+                        body: `${timer.name} has finished!`,
+                        icon: 'https://cdn-icons-png.flaticon.com/512/2693/2693507.png',
+                        requireInteraction: true,
+                        tag: `timer-${timer.id}`
+                    });
+
+                    notification.onclick = () => {
+                        window.focus();
+                        notification.close();
+                    };
+
+                    setTimeout(() => notification.close(), 10000);
+                }
+
+                // Change page title
+                const originalTitle = document.title;
+                document.title = `⏰ ${timer.name} FINISHED!`;
+                setTimeout(() => {
+                    document.title = originalTitle;
+                }, 5000);
             }
 
             function updateDisplay(timer) {
@@ -174,18 +300,32 @@
                     `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
             }
 
-            function tick(timer) {
-                if (timer.state.remainingTime > 0) {
-                    timer.state.remainingTime--;
-                    updateDisplay(timer);
-                }
+            // Handle messages from worker
+            worker.onmessage = function(e) {
+                const { timerId, remainingSeconds, finished, paused, reset } = e.data;
+                const timer = timers.find(t => t.id === timerId);
                 
-                if (timer.state.remainingTime <= 0) {
-                    clearInterval(timer.state.intervalId);
-                    timer.state.intervalId = null;
+                if (!timer) return;
+
+                timer.state.remainingTime = remainingSeconds;
+                updateDisplay(timer);
+
+                if (finished) {
+                    timer.state.isRunning = false;
                     timer.state.isPaused = false;
                     playAlarm(timer);
+                } else if (paused) {
+                    timer.state.isRunning = false;
+                    timer.state.isPaused = true;
+                } else if (reset) {
+                    timer.state.isRunning = false;
+                    timer.state.isPaused = false;
                 }
+            };
+
+            // Request notification permission on load
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
             }
 
             timers.forEach(timer => {
@@ -195,40 +335,52 @@
                 timer.state.remainingTime = (timer.defaults.minutes * 60) + timer.defaults.seconds;
                 updateDisplay(timer);
 
-                // Event Listeners
+                // Start button
                 timer.elements.startBtn.addEventListener('click', () => {
-                    if (timer.state.intervalId) return;
+                    if (timer.state.isRunning) return;
 
-                    if (!timer.state.isPaused) {
+                    let duration;
+                    if (timer.state.isPaused && timer.state.remainingTime > 0) {
+                        duration = timer.state.remainingTime;
+                    } else {
                         const minutes = parseInt(timer.elements.minutesInput.value, 10) || 0;
                         const seconds = parseInt(timer.elements.secondsInput.value, 10) || 0;
-                        timer.state.remainingTime = (minutes * 60) + seconds;
+                        duration = (minutes * 60) + seconds;
                     }
 
-                    if (timer.state.remainingTime > 0) {
+                    if (duration > 0) {
+                        timer.state.isRunning = true;
                         timer.state.isPaused = false;
-                        updateDisplay(timer);
-                        timer.state.intervalId = setInterval(() => tick(timer), 1000);
+                        worker.postMessage({
+                            action: 'start',
+                            timerId: timer.id,
+                            duration: duration
+                        });
                     }
                 });
 
+                // Stop button
                 timer.elements.stopBtn.addEventListener('click', () => {
-                    if (timer.state.intervalId) {
-                        clearInterval(timer.state.intervalId);
-                        timer.state.intervalId = null;
-                        if (timer.state.remainingTime > 0) {
-                            timer.state.isPaused = true;
-                        }
+                    if (timer.state.isRunning) {
+                        timer.state.isRunning = false;
+                        worker.postMessage({
+                            action: 'stop',
+                            timerId: timer.id
+                        });
                     }
                 });
 
+                // Reset button
                 timer.elements.resetBtn.addEventListener('click', () => {
-                    clearInterval(timer.state.intervalId);
-                    timer.state.intervalId = null;
+                    timer.state.isRunning = false;
                     timer.state.isPaused = false;
                     timer.state.remainingTime = 0;
                     timer.elements.minutesInput.value = timer.defaults.minutes;
                     timer.elements.secondsInput.value = timer.defaults.seconds;
+                    worker.postMessage({
+                        action: 'reset',
+                        timerId: timer.id
+                    });
                     updateDisplay(timer);
                 });
             });
