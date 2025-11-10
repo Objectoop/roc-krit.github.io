@@ -43,14 +43,14 @@
 
     <header class="mb-8 text-center">
         <h1 class="text-4xl sm:text-5xl font-bold text-[#003c70]">ROC Central Labs</h1>
-        <p class="text-lg text-[#313c4c] mt-2">Precision Countdown Timers</p>
+        <p class="text-lg text-[#313c4c] mt-2">จับเวลารอบบอส Cen Lab - ROC</p>
     </header>
 
     <main class="flex flex-wrap justify-center items-start gap-8 w-full max-w-7xl">
 
         <!-- Timer 1 -->
         <div id="timer1-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
-            <h2 class="text-xl font-bold text-[#313c4c]">Timer 1</h2>
+            <h2 class="text-xl font-bold text-[#313c4c]">บอส 1</h2>
             <div id="timer1-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
                 00:00
             </div>
@@ -73,7 +73,7 @@
 
         <!-- Timer 2 -->
         <div id="timer2-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
-            <h2 class="text-xl font-bold text-[#313c4c]">Timer 2</h2>
+            <h2 class="text-xl font-bold text-[#313c4c]">บอส 2</h2>
             <div id="timer2-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
                 00:00
             </div>
@@ -96,7 +96,7 @@
 
         <!-- Timer 3 -->
         <div id="timer3-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
-            <h2 class="text-xl font-bold text-[#313c4c]">Timer 3</h2>
+            <h2 class="text-xl font-bold text-[#313c4c]">บอส 3</h2>
             <div id="timer3-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
                 00:00
             </div>
@@ -121,7 +121,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const beepSound = new Audio("data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YS1PTE9XgAFCAY6Cg4iGhw+Gj4aPiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/AAMCAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsdIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==");
+            const beepSound = new Audio("data:audio/mp3;base64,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VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxNeACYz/L0g+B1E7n+Wo9AogVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1LE1YAJEP0IQYRaAHqAYDQQiAZVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==");
 
             const timerConfigs = [
                 { id: 1, defaultMinutes: 2, defaultSeconds: 20 },
@@ -161,7 +161,7 @@
                     beepSound.currentTime = 0;
                     beepSound.play().catch(e => console.error("Audio play failed:", e));
                     beepCount++;
-                    if (beepCount >= 5) {
+                    if (beepCount >= 7) {
                         clearInterval(beepInterval);
                     }
                 }, 400);
@@ -227,8 +227,8 @@
                     timer.state.intervalId = null;
                     timer.state.isPaused = false;
                     timer.state.remainingTime = 0;
-                    timer.elements.minutesInput.value = '';
-                    timer.elements.secondsInput.value = '';
+                    timer.elements.minutesInput.value = timer.defaults.minutes;
+                    timer.elements.secondsInput.value = timer.defaults.seconds;
                     updateDisplay(timer);
                 });
             });
