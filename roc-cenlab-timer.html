@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROC Central Labs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #d8e3f8;
+        }
+
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* Custom styles for number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        @keyframes flash-alarm {
+            0%, 100% { background-color: #de3730; }
+            50% { background-color: transparent; }
+        }
+
+        .flashing {
+            animation: flash-alarm 0.5s 6; /* 0.5s cycle, 6 times = 3 seconds */
+            color: white !important;
+            border-radius: 0.75rem; /* 12px */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <header class="mb-8 text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold text-[#003c70]">ROC Central Labs</h1>
+        <p class="text-lg text-[#313c4c] mt-2">Precision Countdown Timers</p>
+    </header>
+
+    <main class="flex flex-wrap justify-center items-start gap-8 w-full max-w-7xl">
+
+        <!-- Timer 1 -->
+        <div id="timer1-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
+            <h2 class="text-xl font-bold text-[#313c4c]">Timer 1</h2>
+            <div id="timer1-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
+                00:00
+            </div>
+            <div class="flex items-center justify-center gap-4 w-full">
+                <div class="flex flex-col items-center">
+                    <label for="timer1-minutes-input" class="text-sm text-[#313c4c] mb-1">Minutes</label>
+                    <input id="timer1-minutes-input" type="number" min="0" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                </div>
+                <div class="flex flex-col items-center">
+                    <label for="timer1-seconds-input" class="text-sm text-[#313c4c] mb-1">Seconds</label>
+                    <input id="timer1-seconds-input" type="number" min="0" max="59" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                </div>
+            </div>
+            <div class="flex justify-center gap-3 w-full mt-2">
+                <button id="timer1-start-btn" class="flex-1 bg-[#003c70] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#003c70] transition-all duration-200">Start</button>
+                <button id="timer1-stop-btn" class="flex-1 bg-[#313c4c] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Stop</button>
+                <button id="timer1-reset-btn" class="flex-1 bg-[#ebf1ff] text-[#313c4c] font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Reset</button>
+            </div>
+        </div>
+
+        <!-- Timer 2 -->
+        <div id="timer2-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
+            <h2 class="text-xl font-bold text-[#313c4c]">Timer 2</h2>
+            <div id="timer2-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
+                00:00
+            </div>
+            <div class="flex items-center justify-center gap-4 w-full">
+                <div class="flex flex-col items-center">
+                    <label for="timer2-minutes-input" class="text-sm text-[#313c4c] mb-1">Minutes</label>
+                    <input id="timer2-minutes-input" type="number" min="0" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                </div>
+                <div class="flex flex-col items-center">
+                    <label for="timer2-seconds-input" class="text-sm text-[#313c4c] mb-1">Seconds</label>
+                    <input id="timer2-seconds-input" type="number" min="0" max="59" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                </div>
+            </div>
+            <div class="flex justify-center gap-3 w-full mt-2">
+                <button id="timer2-start-btn" class="flex-1 bg-[#003c70] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#003c70] transition-all duration-200">Start</button>
+                <button id="timer2-stop-btn" class="flex-1 bg-[#313c4c] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Stop</button>
+                <button id="timer2-reset-btn" class="flex-1 bg-[#ebf1ff] text-[#313c4c] font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Reset</button>
+            </div>
+        </div>
+
+        <!-- Timer 3 -->
+        <div id="timer3-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
+            <h2 class="text-xl font-bold text-[#313c4c]">Timer 3</h2>
+            <div id="timer3-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
+                00:00
+            </div>
+            <div class="flex items-center justify-center gap-4 w-full">
+                <div class="flex flex-col items-center">
+                    <label for="timer3-minutes-input" class="text-sm text-[#313c4c] mb-1">Minutes</label>
+                    <input id="timer3-minutes-input" type="number" min="0" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                </div>
+                <div class="flex flex-col items-center">
+                    <label for="timer3-seconds-input" class="text-sm text-[#313c4c] mb-1">Seconds</label>
+                    <input id="timer3-seconds-input" type="number" min="0" max="59" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                </div>
+            </div>
+            <div class="flex justify-center gap-3 w-full mt-2">
+                <button id="timer3-start-btn" class="flex-1 bg-[#003c70] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#003c70] transition-all duration-200">Start</button>
+                <button id="timer3-stop-btn" class="flex-1 bg-[#313c4c] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Stop</button>
+                <button id="timer3-reset-btn" class="flex-1 bg-[#ebf1ff] text-[#313c4c] font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Reset</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const beepSound = new Audio("data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YS1PTE9XgAFCAY6Cg4iGhw+Gj4aPiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/AAMCAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsdIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==");
+
+            const timerConfigs = [
+                { id: 1, defaultMinutes: 2, defaultSeconds: 20 },
+                { id: 2, defaultMinutes: 1, defaultSeconds: 10 },
+                { id: 3, defaultMinutes: 2, defaultSeconds: 30 }
+            ];
+
+            const timers = timerConfigs.map(config => ({
+                id: config.id,
+                elements: {
+                    display: document.getElementById(`timer${config.id}-display`),
+                    minutesInput: document.getElementById(`timer${config.id}-minutes-input`),
+                    secondsInput: document.getElementById(`timer${config.id}-seconds-input`),
+                    startBtn: document.getElementById(`timer${config.id}-start-btn`),
+                    stopBtn: document.getElementById(`timer${config.id}-stop-btn`),
+                    resetBtn: document.getElementById(`timer${config.id}-reset-btn`),
+                },
+                state: {
+                    remainingTime: 0,
+                    intervalId: null,
+                    isPaused: false,
+                },
+                defaults: {
+                    minutes: config.defaultMinutes,
+                    seconds: config.defaultSeconds,
+                }
+            }));
+
+            function playAlarm(timer) {
+                timer.elements.display.classList.add('flashing');
+                setTimeout(() => {
+                    timer.elements.display.classList.remove('flashing');
+                }, 3000);
+
+                let beepCount = 0;
+                const beepInterval = setInterval(() => {
+                    beepSound.currentTime = 0;
+                    beepSound.play().catch(e => console.error("Audio play failed:", e));
+                    beepCount++;
+                    if (beepCount >= 5) {
+                        clearInterval(beepInterval);
+                    }
+                }, 400);
+            }
+
+            function updateDisplay(timer) {
+                const minutes = Math.floor(timer.state.remainingTime / 60);
+                const seconds = timer.state.remainingTime % 60;
+                timer.elements.display.textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+
+            function tick(timer) {
+                if (timer.state.remainingTime > 0) {
+                    timer.state.remainingTime--;
+                    updateDisplay(timer);
+                }
+                
+                if (timer.state.remainingTime <= 0) {
+                    clearInterval(timer.state.intervalId);
+                    timer.state.intervalId = null;
+                    timer.state.isPaused = false;
+                    playAlarm(timer);
+                }
+            }
+
+            timers.forEach(timer => {
+                // Set default values in inputs and display
+                timer.elements.minutesInput.value = timer.defaults.minutes;
+                timer.elements.secondsInput.value = timer.defaults.seconds;
+                timer.state.remainingTime = (timer.defaults.minutes * 60) + timer.defaults.seconds;
+                updateDisplay(timer);
+
+                // Event Listeners
+                timer.elements.startBtn.addEventListener('click', () => {
+                    if (timer.state.intervalId) return;
+
+                    if (!timer.state.isPaused) {
+                        const minutes = parseInt(timer.elements.minutesInput.value, 10) || 0;
+                        const seconds = parseInt(timer.elements.secondsInput.value, 10) || 0;
+                        timer.state.remainingTime = (minutes * 60) + seconds;
+                    }
+
+                    if (timer.state.remainingTime > 0) {
+                        timer.state.isPaused = false;
+                        updateDisplay(timer);
+                        timer.state.intervalId = setInterval(() => tick(timer), 1000);
+                    }
+                });
+
+                timer.elements.stopBtn.addEventListener('click', () => {
+                    if (timer.state.intervalId) {
+                        clearInterval(timer.state.intervalId);
+                        timer.state.intervalId = null;
+                        if (timer.state.remainingTime > 0) {
+                            timer.state.isPaused = true;
+                        }
+                    }
+                });
+
+                timer.elements.resetBtn.addEventListener('click', () => {
+                    clearInterval(timer.state.intervalId);
+                    timer.state.intervalId = null;
+                    timer.state.isPaused = false;
+                    timer.state.remainingTime = 0;
+                    timer.elements.minutesInput.value = '';
+                    timer.elements.secondsInput.value = '';
+                    updateDisplay(timer);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
