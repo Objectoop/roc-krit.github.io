@@ -342,6 +342,12 @@
                         00000000
                     </div>
                 </div>
+                
+                <div class="flex flex-col items-center w-full mt-4">
+                    <div id="switch-positions" class="text-lg font-semibold timer-display text-center p-3 input-field rounded-lg w-full">
+                        สวิตท์ตัวที่ -
+                    </div>
+                </div>
             </div>
             
             <button id="clear-btn" class="btn-tertiary mt-2 font-semibold py-2 px-6 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">
@@ -655,6 +661,7 @@
             // ========== BINARY CONVERTER FUNCTIONALITY ==========
             const decimalInput = document.getElementById('decimal-input');
             const binaryOutput = document.getElementById('binary-output');
+            const switchPositions = document.getElementById('switch-positions');
             const clearBtn = document.getElementById('clear-btn');
 
             function decimalToBinary(decimal) {
@@ -664,10 +671,30 @@
                 return num.toString(2).padStart(8, '0');
             }
 
+            function getSwitchPositions(binaryString) {
+                const positions = [];
+                // Iterate from right to left (LSB to MSB)
+                for (let i =  0; i < binaryString.length; i++) {
+                    if (binaryString[i] === '1') {
+                        // Position is counted from right (1-indexed)
+                        positions.push(i+1);
+                    }
+                }
+                return positions;
+            }
+
             function updateBinaryDisplay() {
                 const decimalValue = decimalInput.value;
                 const binaryValue = decimalToBinary(decimalValue);
                 binaryOutput.textContent = binaryValue;
+
+                // Update switch positions
+                const positions = getSwitchPositions(binaryValue);
+                if (positions.length === 0) {
+                    switchPositions.textContent = 'สวิตท์ตัวที่ -';
+                } else {
+                    switchPositions.textContent = 'สวิตท์ตัวที่ ' + positions.join(', ');
+                }
             }
 
             // Update binary display when user types
