@@ -10,7 +10,17 @@
         
         body {
             font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Light mode (default is dark, but keeping light styles ready) */
+        body.light-mode {
             background-color: #d8e3f8;
+        }
+
+        /* Dark mode */
+        body.dark-mode {
+            background-color: #0f172a;
         }
 
         .font-mono {
@@ -33,87 +43,268 @@
         }
 
         .flashing {
-            animation: flash-alarm 0.5s 6; /* 0.5s cycle, 6 times = 3 seconds */
+            animation: flash-alarm 0.5s 6;
             color: white !important;
-            border-radius: 0.75rem; /* 12px */
+            border-radius: 0.75rem;
+        }
+
+        /* Theme toggle button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Light mode colors */
+        .light-mode .theme-toggle {
+            background-color: #003c70;
+            color: white;
+        }
+
+        .light-mode .header-text {
+            color: #003c70;
+        }
+
+        .light-mode .subheader-text {
+            color: #313c4c;
+        }
+
+        .light-mode .card {
+            background-color: #f8f9ff;
+        }
+
+        .light-mode .card-title {
+            color: #313c4c;
+        }
+
+        .light-mode .timer-display {
+            color: #003c70;
+        }
+
+        .light-mode .input-field {
+            background-color: #ebf1ff;
+            color: #313c4c;
+            border-color: transparent;
+        }
+
+        .light-mode .input-field:focus {
+            border-color: #003c70;
+        }
+
+        .light-mode .label-text {
+            color: #313c4c;
+        }
+
+        .light-mode .btn-primary {
+            background-color: #003c70;
+            color: white;
+        }
+
+        .light-mode .btn-secondary {
+            background-color: #313c4c;
+            color: white;
+        }
+
+        .light-mode .btn-tertiary {
+            background-color: #ebf1ff;
+            color: #313c4c;
+        }
+
+        .light-mode .btn-tertiary:hover {
+            background-color: #d1d5db;
+        }
+
+        .light-mode .footer-text {
+            color: #313c4c;
+        }
+
+        .light-mode .converter-line {
+            background-color: #313c4c;
+        }
+
+        .light-mode .converter-arrow {
+            color: #313c4c;
+        }
+
+        /* Dark mode colors */
+        .dark-mode .theme-toggle {
+            background-color: #fbbf24;
+            color: #0f172a;
+        }
+
+        .dark-mode .header-text {
+            color: #60a5fa;
+        }
+
+        .dark-mode .subheader-text {
+            color: #cbd5e1;
+        }
+
+        .dark-mode .card {
+            background-color: #1e293b;
+        }
+
+        .dark-mode .card-title {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .timer-display {
+            color: #60a5fa;
+        }
+
+        .dark-mode .input-field {
+            background-color: #334155;
+            color: #e2e8f0;
+            border-color: transparent;
+        }
+
+        .dark-mode .input-field:focus {
+            border-color: #60a5fa;
+        }
+
+        .dark-mode .label-text {
+            color: #cbd5e1;
+        }
+
+        .dark-mode .btn-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .dark-mode .btn-secondary {
+            background-color: #475569;
+            color: white;
+        }
+
+        .dark-mode .btn-tertiary {
+            background-color: #334155;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .btn-tertiary:hover {
+            background-color: #475569;
+        }
+
+        .dark-mode .footer-text {
+            color: #94a3b8;
+        }
+
+        .dark-mode .converter-line {
+            background-color: #cbd5e1;
+        }
+
+        .dark-mode .converter-arrow {
+            color: #cbd5e1;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+<body class="dark-mode min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+    </button>
 
     <header class="mb-8 text-center">
-        <h1 class="text-4xl sm:text-5xl font-bold text-[#003c70]">ROC Central Labs</h1>
-        <p class="text-lg text-[#313c4c] mt-2">จับเวลารอบบอส Cen Lab - ROC</p>
+        <h1 class="text-4xl sm:text-5xl font-bold header-text">ROC Central Labs</h1>
+        <p class="text-lg subheader-text mt-2">จับเวลารอบบอส Cen Lab - ROC</p>
     </header>
 
     <main class="flex flex-wrap justify-center items-start gap-8 w-full max-w-7xl">
 
         <!-- Timer 1 -->
-        <div id="timer1-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
-            <h2 class="text-xl font-bold text-[#313c4c]">บอส 1</h2>
-            <div id="timer1-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
+        <div id="timer1-section" class="card rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
+            <h2 class="text-xl font-bold card-title">บอส 1</h2>
+            <div id="timer1-display" class="font-mono text-7xl font-bold timer-display tracking-wider transition-colors duration-300 p-2">
                 00:00
             </div>
             <div class="flex items-center justify-center gap-4 w-full">
                 <div class="flex flex-col items-center">
-                    <label for="timer1-minutes-input" class="text-sm text-[#313c4c] mb-1">Minutes</label>
-                    <input id="timer1-minutes-input" type="number" min="0" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                    <label for="timer1-minutes-input" class="text-sm label-text mb-1">Minutes</label>
+                    <input id="timer1-minutes-input" type="number" min="0" class="input-field w-20 text-center p-2 rounded-md border-2 focus:outline-none focus:ring-0 transition">
                 </div>
                 <div class="flex flex-col items-center">
-                    <label for="timer1-seconds-input" class="text-sm text-[#313c4c] mb-1">Seconds</label>
-                    <input id="timer1-seconds-input" type="number" min="0" max="59" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                    <label for="timer1-seconds-input" class="text-sm label-text mb-1">Seconds</label>
+                    <input id="timer1-seconds-input" type="number" min="0" max="59" class="input-field w-20 text-center p-2 rounded-md border-2 focus:outline-none focus:ring-0 transition">
                 </div>
             </div>
             <div class="flex justify-center gap-3 w-full mt-2">
-                <button id="timer1-start-btn" class="flex-1 bg-[#003c70] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#003c70] transition-all duration-200">Start</button>
-                <button id="timer1-stop-btn" class="flex-1 bg-[#313c4c] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Stop</button>
-                <button id="timer1-reset-btn" class="flex-1 bg-[#ebf1ff] text-[#313c4c] font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Reset</button>
+                <button id="timer1-start-btn" class="btn-primary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Start</button>
+                <button id="timer1-stop-btn" class="btn-secondary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Stop</button>
+                <button id="timer1-reset-btn" class="btn-tertiary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Reset</button>
             </div>
         </div>
 
         <!-- Timer 2 -->
-        <div id="timer2-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
-            <h2 class="text-xl font-bold text-[#313c4c]">บอส 2</h2>
-            <div id="timer2-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
+        <div id="timer2-section" class="card rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
+            <h2 class="text-xl font-bold card-title">บอส 2</h2>
+            <div id="timer2-display" class="font-mono text-7xl font-bold timer-display tracking-wider transition-colors duration-300 p-2">
                 00:00
             </div>
             <div class="flex items-center justify-center gap-4 w-full">
                 <div class="flex flex-col items-center">
-                    <label for="timer2-minutes-input" class="text-sm text-[#313c4c] mb-1">Minutes</label>
-                    <input id="timer2-minutes-input" type="number" min="0" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                    <label for="timer2-minutes-input" class="text-sm label-text mb-1">Minutes</label>
+                    <input id="timer2-minutes-input" type="number" min="0" class="input-field w-20 text-center p-2 rounded-md border-2 focus:outline-none focus:ring-0 transition">
                 </div>
                 <div class="flex flex-col items-center">
-                    <label for="timer2-seconds-input" class="text-sm text-[#313c4c] mb-1">Seconds</label>
-                    <input id="timer2-seconds-input" type="number" min="0" max="59" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                    <label for="timer2-seconds-input" class="text-sm label-text mb-1">Seconds</label>
+                    <input id="timer2-seconds-input" type="number" min="0" max="59" class="input-field w-20 text-center p-2 rounded-md border-2 focus:outline-none focus:ring-0 transition">
                 </div>
             </div>
             <div class="flex justify-center gap-3 w-full mt-2">
-                <button id="timer2-start-btn" class="flex-1 bg-[#003c70] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#003c70] transition-all duration-200">Start</button>
-                <button id="timer2-stop-btn" class="flex-1 bg-[#313c4c] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Stop</button>
-                <button id="timer2-reset-btn" class="flex-1 bg-[#ebf1ff] text-[#313c4c] font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Reset</button>
+                <button id="timer2-start-btn" class="btn-primary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Start</button>
+                <button id="timer2-stop-btn" class="btn-secondary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Stop</button>
+                <button id="timer2-reset-btn" class="btn-tertiary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Reset</button>
             </div>
         </div>
 
         <!-- Timer 3 -->
-        <div id="timer3-section" class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
-            <h2 class="text-xl font-bold text-[#313c4c]">บอส 3</h2>
-            <div id="timer3-display" class="font-mono text-7xl font-bold text-[#003c70] tracking-wider transition-colors duration-300 p-2">
+        <div id="timer3-section" class="card rounded-2xl shadow-lg p-6 w-full max-w-xs sm:max-w-sm flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
+            <h2 class="text-xl font-bold card-title">บอส 3</h2>
+            <div id="timer3-display" class="font-mono text-7xl font-bold timer-display tracking-wider transition-colors duration-300 p-2">
                 00:00
             </div>
             <div class="flex items-center justify-center gap-4 w-full">
                 <div class="flex flex-col items-center">
-                    <label for="timer3-minutes-input" class="text-sm text-[#313c4c] mb-1">Minutes</label>
-                    <input id="timer3-minutes-input" type="number" min="0" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                    <label for="timer3-minutes-input" class="text-sm label-text mb-1">Minutes</label>
+                    <input id="timer3-minutes-input" type="number" min="0" class="input-field w-20 text-center p-2 rounded-md border-2 focus:outline-none focus:ring-0 transition">
                 </div>
                 <div class="flex flex-col items-center">
-                    <label for="timer3-seconds-input" class="text-sm text-[#313c4c] mb-1">Seconds</label>
-                    <input id="timer3-seconds-input" type="number" min="0" max="59" class="w-20 text-center p-2 rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition">
+                    <label for="timer3-seconds-input" class="text-sm label-text mb-1">Seconds</label>
+                    <input id="timer3-seconds-input" type="number" min="0" max="59" class="input-field w-20 text-center p-2 rounded-md border-2 focus:outline-none focus:ring-0 transition">
                 </div>
             </div>
             <div class="flex justify-center gap-3 w-full mt-2">
-                <button id="timer3-start-btn" class="flex-1 bg-[#003c70] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#003c70] transition-all duration-200">Start</button>
-                <button id="timer3-stop-btn" class="flex-1 bg-[#313c4c] text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Stop</button>
-                <button id="timer3-reset-btn" class="flex-1 bg-[#ebf1ff] text-[#313c4c] font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">Reset</button>
+                <button id="timer3-start-btn" class="btn-primary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Start</button>
+                <button id="timer3-stop-btn" class="btn-secondary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Stop</button>
+                <button id="timer3-reset-btn" class="btn-tertiary flex-1 font-semibold py-2 px-4 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">Reset</button>
             </div>
         </div>
 
@@ -121,50 +312,81 @@
 
     <!-- Binary Converter Section -->
     <section class="mt-12 w-full max-w-md">
-        <div class="bg-[#f8f9ff] rounded-2xl shadow-lg p-6 flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
-            <h2 class="text-2xl font-bold text-[#313c4c]">Decimal to Binary Converter</h2>
-            <p class="text-sm text-[#313c4c] text-center">แปลงเลขฐานสิบเป็นเลขฐานสอง (8 หลัก)</p>
+        <div class="card rounded-2xl shadow-lg p-6 flex flex-col items-center gap-5 transform transition-transform duration-300 hover:scale-105">
+            <h2 class="text-2xl font-bold card-title">Decimal to Binary Converter</h2>
+            <p class="text-sm label-text text-center">แปลงเลขฐานสิบเป็นเลขฐานสอง (8 หลัก)</p>
             
             <div class="w-full flex flex-col items-center gap-3">
                 <div class="flex flex-col items-center w-full">
-                    <label for="decimal-input" class="text-sm text-[#313c4c] mb-2">Decimal Number (0-255)</label>
+                    <label for="decimal-input" class="text-sm label-text mb-2">Decimal Number (0-255)</label>
                     <input 
                         id="decimal-input" 
                         type="number" 
                         min="0" 
                         max="255" 
                         value="0"
-                        class="w-full text-center p-3 text-lg rounded-md bg-[#ebf1ff] border-2 border-transparent focus:border-[#003c70] focus:outline-none focus:ring-0 transition"
+                        class="input-field w-full text-center p-3 text-lg rounded-md border-2 focus:outline-none focus:ring-0 transition"
                         placeholder="Enter a number (0-255)"
                     >
                 </div>
                 
                 <div class="flex items-center gap-2 my-2">
-                    <div class="h-px w-16 bg-[#313c4c]"></div>
-                    <span class="text-[#313c4c] font-semibold">↓</span>
-                    <div class="h-px w-16 bg-[#313c4c]"></div>
+                    <div class="converter-line h-px w-16"></div>
+                    <span class="converter-arrow font-semibold">↓</span>
+                    <div class="converter-line h-px w-16"></div>
                 </div>
                 
                 <div class="flex flex-col items-center w-full">
-                    <label class="text-sm text-[#313c4c] mb-2">Binary (8-bit)</label>
-                    <div id="binary-output" class="font-mono text-5xl font-bold text-[#003c70] tracking-widest p-4 bg-[#ebf1ff] rounded-lg w-full text-center">
+                    <label class="text-sm label-text mb-2">Binary (8-bit)</label>
+                    <div id="binary-output" class="font-mono text-5xl font-bold timer-display tracking-widest p-4 input-field rounded-lg w-full text-center">
                         00000000
                     </div>
                 </div>
             </div>
             
-            <button id="clear-btn" class="mt-2 bg-[#ebf1ff] text-[#313c4c] font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#313c4c] transition-all duration-200">
+            <button id="clear-btn" class="btn-tertiary mt-2 font-semibold py-2 px-6 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200">
                 Clear
             </button>
         </div>
     </section>
 
-    <footer class="mt-12 mb-6 text-center text-[#313c4c] text-sm">
+    <footer class="mt-12 mb-6 text-center footer-text text-sm">
         <p>ROC Central Labs Timer & Binary Converter</p>
     </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // ========== THEME TOGGLE FUNCTIONALITY ==========
+            const themeToggle = document.getElementById('theme-toggle');
+            const moonIcon = document.getElementById('moon-icon');
+            const sunIcon = document.getElementById('sun-icon');
+            const body = document.body;
+
+            // Load saved theme or default to dark
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            setTheme(savedTheme);
+
+            function setTheme(theme) {
+                if (theme === 'light') {
+                    body.classList.remove('dark-mode');
+                    body.classList.add('light-mode');
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    body.classList.remove('light-mode');
+                    body.classList.add('dark-mode');
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+                localStorage.setItem('theme', theme);
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+
             // ========== TIMER FUNCTIONALITY ==========
             // Create Web Worker
             const workerCode = `
