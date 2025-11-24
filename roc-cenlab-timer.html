@@ -475,26 +475,53 @@
             const blob = new Blob([workerCode], { type: 'application/javascript' });
             const worker = new Worker(URL.createObjectURL(blob));
 
-            // System beep sound using Web Audio API
-            function playSystemBeep() {
+            // Audio elements for each timer
+            const audioFiles = {
+                1: './voices/round-1.mp3',
+                2: './voices/round-2.mp3',
+                3: './voices/round-3.mp3'
+            };
+
+            // Preload audio files
+            const audioElements = {};
+            Object.keys(audioFiles).forEach(timerId => {
+                const audio = new Audio(audioFiles[timerId]);
+                audio.preload = 'auto';
+                audioElements[timerId] = audio;
+            });
+
+            // Play audio for specific timer 7 times
+            function playTimerAudio(timerId) {
                 try {
-                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                    const oscillator = audioContext.createOscillator();
-                    const gainNode = audioContext.createGain();
-                    
-                    oscillator.connect(gainNode);
-                    gainNode.connect(audioContext.destination);
-                    
-                    oscillator.frequency.value = 800;
-                    oscillator.type = 'sine';
-                    
-                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
-                    
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.3);
+                    const audio = audioElements[timerId];
+                    if (audio) {
+                        let playCount = 0;
+                        const maxPlays = 3;
+                        
+                        function playAudio() {
+                            if (playCount < maxPlays) {
+                                audio.currentTime = 0;
+                                audio.play().catch(e => {
+                                    console.error(`Failed to play audio for timer ${timerId}:`, e);
+                                });
+                                playCount++;
+                            }
+                        }
+                        
+                        // Play immediately
+                        playAudio();
+                        
+                        // Play 6 more times with 400ms intervals
+                        const playInterval = setInterval(() => {
+                            if (playCount >= maxPlays) {
+                                clearInterval(playInterval);
+                            } else {
+                                playAudio();
+                            }
+                        }, 2000);
+                    }
                 } catch (e) {
-                    console.error("Audio play failed:", e);
+                    console.error(`Error playing audio for timer ${timerId}:`, e);
                 }
             }
 
@@ -532,14 +559,8 @@
                     timer.elements.display.classList.remove('flashing');
                 }, 3000);
 
-                let beepCount = 0;
-                const beepInterval = setInterval(() => {
-                    playSystemBeep();
-                    beepCount++;
-                    if (beepCount >= 7) {
-                        clearInterval(beepInterval);
-                    }
-                }, 400);
+                // Play the corresponding audio file for this timer
+                playTimerAudio(timer.id);
 
                 // Browser notification
                 if ('Notification' in window && Notification.permission === 'granted') {
